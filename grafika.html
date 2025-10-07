@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafika & Design - Tureček Tomáš</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .portfolio-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 60px;
+        }
+        
+        .portfolio-hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .portfolio-hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .graphics-gallery {
+            padding: 60px 24px 80px;
+        }
+        
+        .graphics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .graphic-item {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: fit-content;
+        }
+        
+        .graphic-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .graphic-image {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .graphic-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: all 0.4s ease;
+        }
+        
+        .graphic-item:hover .graphic-image img {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            margin: 40px auto;
+            display: flex;
+            width: fit-content;
+        }
+        
+        .back-button:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateX(-4px);
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-hero h1 {
+                font-size: 40px;
+            }
+            
+            .portfolio-hero p {
+                font-size: 18px;
+            }
+            
+            .graphics-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .graphic-item {
+                border-radius: 16px;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .graphics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .graphics-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Tureček Tomáš</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="index.html#about">O mně</a></li>
+                <li><a href="index.html#services">Služby</a></li>
+                <li><a href="index.html#contact">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="portfolio-hero">
+        <div class="container">
+            <h1>Grafika & Design</h1>
+            <p>Ukázky mé práce v grafickém designu. Kreativní grafika a ilustrace vytvořené v Adobe Photoshop a Illustrator.</p>
+        </div>
+    </section>
+
+    <!-- Graphics Gallery -->
+    <section class="graphics-gallery">
+        <div class="container">
+            <div class="graphics-grid">
+                <div class="graphic-item">
+                    <div class="graphic-image">
+                        <img src="Navrhova_plocha_1_4.webp" alt="Grafický design">
+                    </div>
+                </div>
+
+                <div class="graphic-item">
+                    <div class="graphic-image">
+                        <img src="Navrhova_plocha_1_kopie_2.webp" alt="Grafický design">
+                    </div>
+                </div>
+
+                <div class="graphic-item">
+                    <div class="graphic-image">
+                        <img src="Bez_nazvu-1_1.webp" alt="Grafický design">
+                    </div>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Zpět na hlavní stránku
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Tureček Tomáš. Všechna práva vyhrazena.</p>
+            <a href="https://github.com/tureeeek" target="_blank" class="footer-link">GitHub</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
